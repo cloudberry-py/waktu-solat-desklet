@@ -3,6 +3,7 @@
  * Endpoint validated 2026-12-05 against period=today&zone=SGR01.
  */
 
+imports.gi.versions.Soup = '3.0';
 const Soup = imports.gi.Soup;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;

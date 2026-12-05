@@ -17,7 +17,6 @@ const Lang = imports.lang;
 const UUID = 'waktu-solat-jakim@badotolab';
 const JakimApi = require('./services/jakim-api');
 const PrayerTimeService = require('./services/prayer-time-service');
-const PrayerUtils = require('./utils/prayer-utils');
 
 Gettext.bindtextdomain(UUID, GLib.get_home_dir() + '/.local/share/locale');
 
@@ -302,8 +301,9 @@ class WaktuSolatDesklet extends Desklet.Desklet {
                     text: p.displayTime || '--:--',
                     style_class: 'wsj-prayer-time'
                 });
+                const spacer = new St.Widget({ x_expand: true });
                 box.add_child(name);
-                box.add_actor(new St.Widget({ x_expand: true }));
+                box.add_child(spacer);
                 box.add_child(time);
                 this._prayerList.add_child(box);
                 this._prayerRows[p.id] = { box: box, name: name, time: time };
