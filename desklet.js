@@ -17,6 +17,7 @@ const Lang = imports.lang;
 const UUID = 'waktu-solat-jakim@badotolab';
 const JakimApi = require('./services/jakim-api');
 const PrayerTimeService = require('./services/prayer-time-service');
+const PrayerUtils = require('./utils/prayer-utils');
 
 Gettext.bindtextdomain(UUID, GLib.get_home_dir() + '/.local/share/locale');
 
@@ -319,9 +320,9 @@ class WaktuSolatDesklet extends Desklet.Desklet {
         this._hijriLabel.set_text(vm.hijriText || '');
         this._hijriLabel.visible = this.showHijri !== false && !!vm.hijriText;
 
-        const zoneText = vm.zone
-            ? (vm.zone + (vm.zoneLabel ? ' — ' + vm.zoneLabel : ''))
-            : (this.zoneCode || 'SGR01');
+        const zoneText = vm.zoneLabel ||
+            PrayerUtils.getZoneLabel(this.zoneCode || vm.zone || 'SGR01') ||
+            '';
         this._zoneLabel.set_text(zoneText);
 
         if (vm.next) {

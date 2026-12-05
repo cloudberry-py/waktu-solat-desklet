@@ -10,6 +10,27 @@ const MALAY_MONTHS = {
     'Jul': 6, 'Ogs': 7, 'Ogo': 7, 'Sep': 8, 'Okt': 9, 'Nov': 10, 'Dis': 11
 };
 
+const ENGLISH_SHORT_MONTHS = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+];
+
+/** Malay Hijri month names (1–12), matching common JAKIM / Malaysia usage. */
+const HIJRI_MALAY_MONTHS = [
+    'Muharram',
+    'Safar',
+    'Rabiulawal',
+    'Rabiulakhir',
+    'Jamadilawal',
+    'Jamadilakhir',
+    'Rejab',
+    'Syaaban',
+    'Ramadan',
+    'Syawal',
+    'Zulkaedah',
+    'Zulhijjah'
+];
+
 /**
  * Current instant as Date. System clock should be in or converted via MY parts.
  */
@@ -135,18 +156,21 @@ function parseJakimGregorianDate(dateStr) {
 }
 
 /**
- * Format Gregorian date for display, preferring JAKIM's Malay label when present.
+ * Format Gregorian as "5 Dec 2026" (no leading zero on day).
+ * Prefers parsing JAKIM's date string (e.g. "05-Dis-2026"); else Malaysia wall date.
  */
 function formatGregorianDisplay(jakimDateStr, date) {
-    if (jakimDateStr) {
-        return jakimDateStr;
+    const parsed = parseJakimGregorianDate(jakimDateStr);
+    if (parsed) {
+        return parsed.day + ' ' + ENGLISH_SHORT_MONTHS[parsed.month - 1] + ' ' + parsed.year;
     }
     const p = getMalaysiaParts(date || nowDate());
-    return pad2(p.day) + '/' + pad2(p.month) + '/' + p.year;
+    return p.day + ' ' + ENGLISH_SHORT_MONTHS[p.month - 1] + ' ' + p.year;
 }
 
 /**
- * Format Hijri string from JAKIM (e.g. "1448-06-25") for display.
+ * Format Hijri from JAKIM (e.g. "1448-06-25") as "25 Jamadilakhir 1448".
+ * Uses JAKIM's numeric hijri string only — does not invent calendar values.
  */
 function formatHijriDisplay(hijriStr) {
     if (!hijriStr || typeof hijriStr !== 'string') {
@@ -156,7 +180,13 @@ function formatHijriDisplay(hijriStr) {
     if (!m) {
         return hijriStr;
     }
-    return m[3] + '/' + m[2] + '/' + m[1] + ' H';
+    const year = parseInt(m[1], 10);
+    const month = parseInt(m[2], 10);
+    const day = parseInt(m[3], 10);
+    if (month < 1 || month > 12 || day < 1 || day > 30) {
+        return hijriStr;
+    }
+    return day + ' ' + HIJRI_MALAY_MONTHS[month - 1] + ' ' + year;
 }
 
 /**
