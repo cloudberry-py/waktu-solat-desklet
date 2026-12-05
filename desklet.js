@@ -32,6 +32,7 @@ class WaktuSolatDesklet extends Desklet.Desklet {
         this._desklet_id = desklet_id;
         this._tickId = 0;
         this._refreshId = 0;
+        this._appearanceTimeoutId = 0;
         this._fetchHandle = null;
         this._parsed = null;
         this._lastError = null;
@@ -127,6 +128,8 @@ class WaktuSolatDesklet extends Desklet.Desklet {
 
     _bindSettings() {
         this.settings = new Settings.DeskletSettings(this, UUID, this._desklet_id);
+        // Entry fields (date-format / time-format) notify on every keystroke via sync DBus.
+        // Debounce UI work so the settings dialog stays responsive.
         this.settings.bind('zone-code', 'zoneCode', this._onSettingsChanged);
         this.settings.bind('theme', 'theme', this._onAppearanceChanged);
         this.settings.bind('clock-format', 'clockFormat', this._onAppearanceChanged);
@@ -150,12 +153,25 @@ class WaktuSolatDesklet extends Desklet.Desklet {
     }
 
     _onAppearanceChanged() {
-        this._applyAppearance();
-        this._renderFromParsed();
+        // Defer off the DBus updateSetting stack; coalesce rapid entry keystrokes.
+        if (this._appearanceTimeoutId) {
+            Mainloop.source_remove(this._appearanceTimeoutId);
+            this._appearanceTimeoutId = 0;
+        }
+        this._appearanceTimeoutId = Mainloop.timeout_add(150, Lang.bind(this, function () {
+            this._appearanceTimeoutId = 0;
+            try {
+                this._applyAppearance();
+                this._renderFromParsed();
+            } catch (e) {
+                global.logError('waktu-solat appearance update failed: ' + e);
+            }
+            return false;
+        }));
     }
 
     _onSettingsChanged() {
-        this._applyAppearance();
+        this._onAppearanceChanged();
         this._fetchTimes(false);
     }
 
@@ -181,12 +197,13 @@ class WaktuSolatDesklet extends Desklet.Desklet {
     on_desklet_removed() {
         this._clearTick();
         this._clearRefresh();
+        this._clearAppearanceTimeout();
         this._cancelFetch();
-        try {
-            if (this.settings) {
-                this.settings.finalize();
-            }
-        } catch (e) {}
+        // Do NOT call settings.finalize() here.
+        // Desklet.destroy() finishes asynchronously (~500ms fade). Reload unloads then
+        // loads a new instance immediately; a late finalize() nulls SettingsManager for
+        // this instance_id and makes cinnamon-settings freeze on sync updateSetting DBus
+        // calls (entry keystrokes for date-format/time-format).
     }
 
     _clearTick() {
@@ -200,6 +217,13 @@ class WaktuSolatDesklet extends Desklet.Desklet {
         if (this._refreshId) {
             Mainloop.source_remove(this._refreshId);
             this._refreshId = 0;
+        }
+    }
+
+    _clearAppearanceTimeout() {
+        if (this._appearanceTimeoutId) {
+            Mainloop.source_remove(this._appearanceTimeoutId);
+            this._appearanceTimeoutId = 0;
         }
     }
 
