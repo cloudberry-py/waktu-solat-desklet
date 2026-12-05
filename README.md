@@ -45,7 +45,9 @@ If the desklet does not appear, restart Cinnamon (`Ctrl+Alt+Esc` or run `cinnamo
 | --- | --- | --- |
 | JAKIM zone | `SGR01` | State/district combobox |
 | Theme | Dark | Navy / gold or light |
-| Clock | 24h | Or 12h |
+| Clock format | 24h | Or 12h (live clock + prayer times when time format blank) |
+| Date format | `ddd D MMM YYYY` | e.g. `Sat 5 Dec 2026` |
+| Time format | *(blank)* | Optional; tokens `HH h mm ss A`; blank follows 12h/24h |
 | Font size | 12 pt | |
 | Refresh | 60 min | Re-fetch from JAKIM |
 | Show Syuruk | on | |

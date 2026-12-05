@@ -129,7 +129,9 @@ class WaktuSolatDesklet extends Desklet.Desklet {
         this.settings = new Settings.DeskletSettings(this, UUID, this._desklet_id);
         this.settings.bind('zone-code', 'zoneCode', this._onSettingsChanged);
         this.settings.bind('theme', 'theme', this._onAppearanceChanged);
-        this.settings.bind('clock-format', 'clockFormat', this._onSettingsChanged);
+        this.settings.bind('clock-format', 'clockFormat', this._onAppearanceChanged);
+        this.settings.bind('date-format', 'dateFormat', this._onAppearanceChanged);
+        this.settings.bind('time-format', 'timeFormat', this._onAppearanceChanged);
         this.settings.bind('font-size', 'fontSize', this._onAppearanceChanged);
         this.settings.bind('desklet-width', 'deskletWidth', this._onAppearanceChanged);
         this.settings.bind('show-syuruk', 'showSyuruk', this._onSettingsChanged);
@@ -141,7 +143,9 @@ class WaktuSolatDesklet extends Desklet.Desklet {
     _viewOptions() {
         return {
             includeSyuruk: this.showSyuruk !== false,
-            use12h: this.clockFormat === '12h'
+            use12h: this.clockFormat === '12h',
+            dateFormat: this.dateFormat || 'ddd D MMM YYYY',
+            timeFormat: this.timeFormat || ''
         };
     }
 

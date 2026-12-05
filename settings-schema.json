@@ -10,7 +10,7 @@
         "page-display": {
             "type": "page",
             "title": "Display",
-            "sections": ["section-appearance", "section-content"]
+            "sections": ["section-appearance", "section-datetime", "section-content"]
         },
         "page-refresh": {
             "type": "page",
@@ -25,7 +25,12 @@
         "section-appearance": {
             "type": "section",
             "title": "Appearance",
-            "keys": ["theme", "clock-format", "font-size", "desklet-width"]
+            "keys": ["theme", "font-size", "desklet-width"]
+        },
+        "section-datetime": {
+            "type": "section",
+            "title": "Date and time",
+            "keys": ["clock-format", "date-format", "time-format"]
         },
         "section-content": {
             "type": "section",
@@ -116,11 +121,24 @@
     "clock-format": {
         "type": "combobox",
         "default": "24h",
-        "description": "Clock format",
+        "description": "Clock format (12h / 24h)",
+        "tooltip": "Used for the live clock and prayer times when Time format is blank. Custom time patterns with h/hh/A still work alongside this.",
         "options": {
             "24-hour": "24h",
             "12-hour": "12h"
         }
+    },
+    "date-format": {
+        "type": "entry",
+        "default": "ddd D MMM YYYY",
+        "description": "Gregorian date format",
+        "tooltip": "Tokens: dddd ddd DD D MMMM MMM MM M YYYY YY. Default: ddd D MMM YYYY → Sat 5 Dec 2026"
+    },
+    "time-format": {
+        "type": "entry",
+        "default": "",
+        "description": "Time format (optional)",
+        "tooltip": "Leave blank to follow 12h/24h (HH:mm:ss or h:mm:ss A). Tokens: HH H hh h mm ss A a. Also used for prayer times when set (seconds included only if ss is in the pattern)."
     },
     "font-size": {
         "type": "spinbutton",

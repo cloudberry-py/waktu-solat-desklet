@@ -31,6 +31,23 @@ const HIJRI_MALAY_MONTHS = [
     'Zulhijjah'
 ];
 
+const ENGLISH_FULL_MONTHS = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+];
+
+const WEEKDAY_LONG = [
+    'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
+];
+
+const WEEKDAY_SHORT = [
+    'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'
+];
+
+const DEFAULT_DATE_FORMAT = 'ddd D MMM YYYY';
+const DEFAULT_TIME_FORMAT_24 = 'HH:mm:ss';
+const DEFAULT_TIME_FORMAT_12 = 'h:mm:ss A';
+
 /**
  * Current instant as Date. System clock should be in or converted via MY parts.
  */
@@ -101,36 +118,158 @@ function parseTimeToSeconds(timeStr) {
 }
 
 /**
- * Format seconds since midnight as HH:MM or h:MM AM/PM.
+ * Resolve weekday long name from JAKIM day label or Malaysia wall clock.
  */
-function formatClockFromSeconds(totalSeconds, use12h) {
+function resolveWeekdayLong(dayName, date) {
+    if (dayName && typeof dayName === 'string') {
+        const trimmed = dayName.trim();
+        for (let i = 0; i < WEEKDAY_LONG.length; i++) {
+            if (WEEKDAY_LONG[i].toLowerCase() === trimmed.toLowerCase()) {
+                return WEEKDAY_LONG[i];
+            }
+            if (WEEKDAY_SHORT[i].toLowerCase() === trimmed.toLowerCase()) {
+                return WEEKDAY_LONG[i];
+            }
+        }
+    }
+    return getMalaysiaParts(date || nowDate()).weekday;
+}
+
+function weekdayIndex(longName) {
+    for (let i = 0; i < WEEKDAY_LONG.length; i++) {
+        if (WEEKDAY_LONG[i] === longName) {
+            return i;
+        }
+    }
+    return 0;
+}
+
+/**
+ * Apply a display pattern with tokens:
+ * Date: dddd ddd DD D MMMM MMM MM M YYYY YY
+ * Time: HH H hh h mm ss A a
+ * (Longer tokens matched first.)
+ */
+function applyPattern(pattern, fields) {
+    if (!pattern || typeof pattern !== 'string') {
+        return '';
+    }
+    const f = fields || {};
+    return pattern.replace(
+        /dddd|ddd|DD|D|MMMM|MMM|MM|M|YYYY|YY|HH|H|hh|h|mm|ss|A|a/g,
+        function (token) {
+            switch (token) {
+            case 'dddd':
+                return f.weekdayLong || '';
+            case 'ddd':
+                return f.weekdayShort || '';
+            case 'DD':
+                return pad2(f.day || 0);
+            case 'D':
+                return String(f.day || 0);
+            case 'MMMM':
+                return f.monthLong || '';
+            case 'MMM':
+                return f.monthShort || '';
+            case 'MM':
+                return pad2(f.month || 0);
+            case 'M':
+                return String(f.month || 0);
+            case 'YYYY':
+                return String(f.year || 0);
+            case 'YY':
+                return pad2((f.year || 0) % 100);
+            case 'HH':
+                return pad2(f.hour24 || 0);
+            case 'H':
+                return String(f.hour24 || 0);
+            case 'hh':
+                return pad2(f.hour12 || 12);
+            case 'h':
+                return String(f.hour12 || 12);
+            case 'mm':
+                return pad2(f.minute || 0);
+            case 'ss':
+                return pad2(f.second || 0);
+            case 'A':
+                return f.ampm || 'AM';
+            case 'a':
+                return (f.ampm || 'AM').toLowerCase();
+            default:
+                return token;
+            }
+        }
+    );
+}
+
+function buildDateFields(year, month, day, weekdayLong) {
+    const wd = weekdayLong || WEEKDAY_LONG[0];
+    const idx = weekdayIndex(wd);
+    return {
+        year: year,
+        month: month,
+        day: day,
+        monthShort: ENGLISH_SHORT_MONTHS[month - 1] || '',
+        monthLong: ENGLISH_FULL_MONTHS[month - 1] || '',
+        weekdayLong: wd,
+        weekdayShort: WEEKDAY_SHORT[idx] || ''
+    };
+}
+
+function buildTimeFields(hour24, minute, second) {
+    const h24 = ((hour24 % 24) + 24) % 24;
+    let h12 = h24 % 12;
+    if (h12 === 0) {
+        h12 = 12;
+    }
+    return {
+        hour24: h24,
+        hour12: h12,
+        minute: minute || 0,
+        second: second || 0,
+        ampm: h24 >= 12 ? 'PM' : 'AM'
+    };
+}
+
+function resolveTimePattern(use12h, customPattern) {
+    if (customPattern && String(customPattern).trim()) {
+        return String(customPattern).trim();
+    }
+    return use12h ? DEFAULT_TIME_FORMAT_12 : DEFAULT_TIME_FORMAT_24;
+}
+
+function resolveDatePattern(customPattern) {
+    if (customPattern && String(customPattern).trim()) {
+        return String(customPattern).trim();
+    }
+    return DEFAULT_DATE_FORMAT;
+}
+
+/**
+ * Format seconds since midnight for prayer rows.
+ * Uses clock 12h/24h setting; optional custom pattern (seconds usually omitted).
+ */
+function formatClockFromSeconds(totalSeconds, use12h, customPattern) {
     if (totalSeconds == null || totalSeconds < 0) {
         return '--:--';
     }
-    let h = Math.floor(totalSeconds / 3600) % 24;
+    const h = Math.floor(totalSeconds / 3600) % 24;
     const m = Math.floor((totalSeconds % 3600) / 60);
-    if (!use12h) {
-        return pad2(h) + ':' + pad2(m);
-    }
-    const suffix = h >= 12 ? 'PM' : 'AM';
-    h = h % 12;
-    if (h === 0) {
-        h = 12;
-    }
-    return h + ':' + pad2(m) + ' ' + suffix;
+    const s = Math.floor(totalSeconds % 60);
+    const pattern = customPattern && String(customPattern).trim()
+        ? String(customPattern).trim()
+        : (use12h ? 'h:mm A' : 'HH:mm');
+    return applyPattern(pattern, buildTimeFields(h, m, s));
 }
 
 /**
  * Live clock string from a Date in Malaysia time.
+ * Blank customPattern follows clock-format (12h/24h).
  */
-function formatLiveClock(date, use12h) {
+function formatLiveClock(date, use12h, customPattern) {
     const p = getMalaysiaParts(date);
-    const secs = p.hour * 3600 + p.minute * 60 + p.second;
-    if (!use12h) {
-        return pad2(p.hour) + ':' + pad2(p.minute) + ':' + pad2(p.second);
-    }
-    return formatClockFromSeconds(secs, true).replace(/ (AM|PM)$/, '') +
-        ':' + pad2(p.second) + ' ' + (p.hour >= 12 ? 'PM' : 'AM');
+    const pattern = resolveTimePattern(use12h, customPattern);
+    return applyPattern(pattern, buildTimeFields(p.hour, p.minute, p.second));
 }
 
 /**
@@ -156,16 +295,24 @@ function parseJakimGregorianDate(dateStr) {
 }
 
 /**
- * Format Gregorian as "5 Dec 2026" (no leading zero on day).
- * Prefers parsing JAKIM's date string (e.g. "05-Dis-2026"); else Malaysia wall date.
+ * Format Gregorian with pattern (default "ddd D MMM YYYY" → "Sat 5 Dec 2026").
+ * Prefers JAKIM date string + optional JAKIM day name; else Malaysia wall date.
  */
-function formatGregorianDisplay(jakimDateStr, date) {
+function formatGregorianDisplay(jakimDateStr, date, pattern, dayName) {
+    const resolvedPattern = resolveDatePattern(pattern);
     const parsed = parseJakimGregorianDate(jakimDateStr);
     if (parsed) {
-        return parsed.day + ' ' + ENGLISH_SHORT_MONTHS[parsed.month - 1] + ' ' + parsed.year;
+        const weekdayLong = resolveWeekdayLong(dayName, date);
+        return applyPattern(
+            resolvedPattern,
+            buildDateFields(parsed.year, parsed.month, parsed.day, weekdayLong)
+        );
     }
     const p = getMalaysiaParts(date || nowDate());
-    return p.day + ' ' + ENGLISH_SHORT_MONTHS[p.month - 1] + ' ' + p.year;
+    return applyPattern(
+        resolvedPattern,
+        buildDateFields(p.year, p.month, p.day, resolveWeekdayLong(dayName, date || nowDate()))
+    );
 }
 
 /**
