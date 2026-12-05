@@ -1,0 +1,21 @@
+{
+    "uuid": "waktu-solat-jakim@badotolab",
+    "name": "Waktu Solat JAKIM",
+    "description": "Malaysian Islamic prayer times from the official JAKIM e-Solat timetable, with next-prayer countdown.",
+    "version": "1.0.0",
+    "author": "badotolab",
+    "icon": "preferences-system-time-symbolic",
+    "prevent-decorations": true,
+    "max-instances": "10",
+    "cinnamon-version": [
+        "5.0",
+        "5.2",
+        "5.4",
+        "5.6",
+        "5.8",
+        "6.0",
+        "6.2",
+        "6.4",
+        "6.6"
+    ]
+}

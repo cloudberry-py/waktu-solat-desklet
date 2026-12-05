@@ -1,0 +1,134 @@
+/* Waktu Solat JAKIM — Islamic-inspired navy / gold desklet */
+
+.wsj-root {
+    border-radius: 14px;
+    padding: 14px 16px 12px 16px;
+    min-width: 220px;
+}
+
+.wsj-root.wsj-theme-dark {
+    background-color: rgba(12, 28, 54, 0.92);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #f5f0e6;
+}
+
+.wsj-root.wsj-theme-light {
+    background-color: rgba(245, 240, 230, 0.94);
+    border: 1px solid rgba(12, 28, 54, 0.18);
+    color: #0c1c36;
+}
+
+.wsj-header {
+    spacing: 2px;
+    padding-bottom: 8px;
+}
+
+.wsj-title {
+    font-weight: bold;
+    color: #d4af37;
+    letter-spacing: 0.5px;
+}
+
+.wsj-root.wsj-theme-light .wsj-title {
+    color: #8a6a12;
+}
+
+.wsj-zone {
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+
+.wsj-clock {
+    font-weight: bold;
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    color: #d4af37;
+    padding: 2px 0 6px 0;
+}
+
+.wsj-root.wsj-theme-light .wsj-clock {
+    color: #6b5210;
+}
+
+.wsj-dates {
+    spacing: 2px;
+    padding-bottom: 8px;
+}
+
+.wsj-date,
+.wsj-hijri {
+    opacity: 0.9;
+}
+
+.wsj-next-box {
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: 2px 0 8px 0;
+    background-color: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.wsj-root.wsj-theme-light .wsj-next-box {
+    background-color: rgba(212, 175, 55, 0.22);
+    border: 1px solid rgba(138, 106, 18, 0.35);
+}
+
+.wsj-next-label {
+    font-size: 0.8em;
+    opacity: 0.85;
+}
+
+.wsj-next-name {
+    font-weight: bold;
+    color: #d4af37;
+}
+
+.wsj-root.wsj-theme-light .wsj-next-name {
+    color: #6b5210;
+}
+
+.wsj-countdown {
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    font-weight: bold;
+}
+
+.wsj-prayer-list {
+    spacing: 2px;
+}
+
+.wsj-prayer-row {
+    spacing: 10px;
+    padding: 3px 4px;
+    border-radius: 6px;
+}
+
+.wsj-prayer-row.wsj-next {
+    background-color: rgba(212, 175, 55, 0.22);
+}
+
+.wsj-prayer-name {
+    min-width: 70px;
+}
+
+.wsj-prayer-time {
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+}
+
+.wsj-status {
+    padding-top: 8px;
+    font-size: 0.8em;
+    opacity: 0.75;
+}
+
+.wsj-status.wsj-error {
+    color: #e07070;
+    opacity: 1;
+}
+
+.wsj-root.wsj-theme-light .wsj-status.wsj-error {
+    color: #b00020;
+}
+
+.wsj-status.wsj-cached {
+    color: #d4af37;
+    opacity: 0.95;
+}

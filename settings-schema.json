@@ -1,0 +1,171 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page-location", "page-display", "page-refresh"],
+        "page-location": {
+            "type": "page",
+            "title": "Location",
+            "sections": ["section-zone"]
+        },
+        "page-display": {
+            "type": "page",
+            "title": "Display",
+            "sections": ["section-appearance", "section-content"]
+        },
+        "page-refresh": {
+            "type": "page",
+            "title": "Refresh",
+            "sections": ["section-refresh"]
+        },
+        "section-zone": {
+            "type": "section",
+            "title": "JAKIM zone",
+            "keys": ["zone-code"]
+        },
+        "section-appearance": {
+            "type": "section",
+            "title": "Appearance",
+            "keys": ["theme", "clock-format", "font-size", "desklet-width"]
+        },
+        "section-content": {
+            "type": "section",
+            "title": "Content",
+            "keys": ["show-syuruk", "show-hijri"]
+        },
+        "section-refresh": {
+            "type": "section",
+            "title": "Network",
+            "keys": ["refresh-interval", "request-timeout"]
+        }
+    },
+    "zone-code": {
+        "type": "combobox",
+        "default": "SGR01",
+        "description": "JAKIM zone (state / district)",
+        "tooltip": "Official JAKIM e-Solat zone code. Prayer times are taken unchanged from JAKIM.",
+        "options": {
+            "Johor — Pulau Aur dan Pemanggil (JHR01)": "JHR01",
+            "Johor — Johor Bahru, Kota Tinggi, Mersing, Kulai (JHR02)": "JHR02",
+            "Johor — Kluang, Pontian (JHR03)": "JHR03",
+            "Johor — Batu Pahat, Muar, Segamat, Tangkak (JHR04)": "JHR04",
+            "Kedah — Kota Setar, Kubang Pasu, Pokok Sena (KDH01)": "KDH01",
+            "Kedah — Kuala Muda, Yan, Pendang (KDH02)": "KDH02",
+            "Kedah — Padang Terap, Sik (KDH03)": "KDH03",
+            "Kedah — Baling (KDH04)": "KDH04",
+            "Kedah — Kulim, Bandar Baharu (KDH05)": "KDH05",
+            "Kedah — Langkawi (KDH06)": "KDH06",
+            "Kedah — Gunung Jerai (KDH07)": "KDH07",
+            "Kelantan — Kota Bharu & coastal (KTN01)": "KTN01",
+            "Kelantan — Gua Musang, Jeli (KTN03)": "KTN03",
+            "Melaka — Seluruh negeri (MLK01)": "MLK01",
+            "N. Sembilan — Tampin, Jempol (NGS01)": "NGS01",
+            "N. Sembilan — Seremban, Port Dickson (NGS02)": "NGS02",
+            "Pahang — Pulau Tioman (PHG01)": "PHG01",
+            "Pahang — Kuantan, Pekan, Rompin (PHG02)": "PHG02",
+            "Pahang — Jerantut, Temerloh, Maran, Bera (PHG03)": "PHG03",
+            "Pahang — Bentong, Lipis, Raub (PHG04)": "PHG04",
+            "Pahang — Genting Sempah, Janda Baik (PHG05)": "PHG05",
+            "Pahang — Cameron Highlands, Genting Highlands (PHG06)": "PHG06",
+            "Perlis — Kangar, Padang Besar, Arau (PLS01)": "PLS01",
+            "Pulau Pinang — Seluruh negeri (PNG01)": "PNG01",
+            "Perak — Tapah, Slim River, Tanjung Malim (PRK01)": "PRK01",
+            "Perak — Ipoh, Kuala Kangsar, Kampar (PRK02)": "PRK02",
+            "Perak — Lenggong, Pengkalan Hulu, Grik (PRK03)": "PRK03",
+            "Perak — Temengor, Belum (PRK04)": "PRK04",
+            "Perak — Teluk Intan, Lumut, Sitiawan (PRK05)": "PRK05",
+            "Perak — Taiping, Selama, Parit Buntar (PRK06)": "PRK06",
+            "Perak — Bukit Larut (PRK07)": "PRK07",
+            "Sabah — Sandakan (SBH01)": "SBH01",
+            "Sabah — Beluran, Telupid (SBH02)": "SBH02",
+            "Sabah — Lahad Datu, Kunak, Semporna (SBH03)": "SBH03",
+            "Sabah — Tawau (SBH04)": "SBH04",
+            "Sabah — Kudat, Kota Marudu, Pitas (SBH05)": "SBH05",
+            "Sabah — Gunung Kinabalu (SBH06)": "SBH06",
+            "Sabah — Kota Kinabalu, Penampang, Tuaran (SBH07)": "SBH07",
+            "Sabah — Beaufort, Sipitang, Tenom (SBH08)": "SBH08",
+            "Sabah — Keningau, Tambunan, Nabawan (SBH09)": "SBH09",
+            "Sarawak — Limbang, Lawas (SWK01)": "SWK01",
+            "Sarawak — Miri, Niah, Marudi (SWK02)": "SWK02",
+            "Sarawak — Bintulu, Tatau, Belaga (SWK03)": "SWK03",
+            "Sarawak — Sibu, Mukah, Kanowit (SWK04)": "SWK04",
+            "Sarawak — Sarikei, Matu, Daro (SWK05)": "SWK05",
+            "Sarawak — Sri Aman, Betong, Saratok (SWK06)": "SWK06",
+            "Sarawak — Samarahan, Serian, Simunjan (SWK07)": "SWK07",
+            "Sarawak — Kuching, Bau, Lundu (SWK08)": "SWK08",
+            "Sarawak — Zon Khas (SWK09)": "SWK09",
+            "Selangor — Gombak, Petaling, Sepang, Hulu Langat, Shah Alam (SGR01)": "SGR01",
+            "Selangor — Kuala Selangor, Sabak Bernam (SGR02)": "SGR02",
+            "Selangor — Klang, Kuala Langat (SGR03)": "SGR03",
+            "Terengganu — Kuala Terengganu, Marang, Kuala Nerus (TRG01)": "TRG01",
+            "Terengganu — Besut, Setiu (TRG02)": "TRG02",
+            "Terengganu — Hulu Terengganu (TRG03)": "TRG03",
+            "Terengganu — Dungun, Kemaman (TRG04)": "TRG04",
+            "WP — Kuala Lumpur, Putrajaya (WLY01)": "WLY01",
+            "WP — Labuan (WLY02)": "WLY02"
+        }
+    },
+    "theme": {
+        "type": "combobox",
+        "default": "dark",
+        "description": "Theme",
+        "options": {
+            "Dark (navy / gold)": "dark",
+            "Light": "light"
+        }
+    },
+    "clock-format": {
+        "type": "combobox",
+        "default": "24h",
+        "description": "Clock format",
+        "options": {
+            "24-hour": "24h",
+            "12-hour": "12h"
+        }
+    },
+    "font-size": {
+        "type": "spinbutton",
+        "default": 12,
+        "min": 9,
+        "max": 22,
+        "units": "pt",
+        "step": 1,
+        "description": "Base font size"
+    },
+    "desklet-width": {
+        "type": "spinbutton",
+        "default": 260,
+        "min": 200,
+        "max": 480,
+        "units": "px",
+        "step": 10,
+        "description": "Desklet width"
+    },
+    "show-syuruk": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Syuruk"
+    },
+    "show-hijri": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Hijri date (from JAKIM data)"
+    },
+    "refresh-interval": {
+        "type": "spinbutton",
+        "default": 60,
+        "min": 15,
+        "max": 360,
+        "units": "minutes",
+        "step": 5,
+        "description": "Refresh interval from JAKIM"
+    },
+    "request-timeout": {
+        "type": "spinbutton",
+        "default": 15,
+        "min": 5,
+        "max": 60,
+        "units": "seconds",
+        "step": 1,
+        "description": "Network timeout"
+    }
+}
