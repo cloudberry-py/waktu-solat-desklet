@@ -4,6 +4,7 @@
     border-radius: 14px;
     padding: 14px 16px 12px 16px;
     min-width: 220px;
+    font-family: "Inter", "Inter Variable", "Ubuntu", "Noto Sans", sans-serif;
 }
 
 .wsj-root.wsj-theme-dark {
@@ -40,7 +41,6 @@
 
 .wsj-clock {
     font-weight: bold;
-    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
     color: #d4af37;
     padding: 2px 0 6px 0;
 }
@@ -87,7 +87,6 @@
 }
 
 .wsj-countdown {
-    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
     font-weight: bold;
 }
 
@@ -107,10 +106,6 @@
 
 .wsj-prayer-name {
     min-width: 70px;
-}
-
-.wsj-prayer-time {
-    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
 }
 
 .wsj-status {
