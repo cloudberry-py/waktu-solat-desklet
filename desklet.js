@@ -315,6 +315,8 @@ class WaktuSolatDesklet extends Desklet.Desklet {
                 delete this._prayerRows[id];
             }
         }
+        // Create any missing rows, then force visual order:
+        // Subuh → Syuruk → Zohor → Asar → Maghrib → Isyak
         for (let k = 0; k < prayers.length; k++) {
             const p = prayers[k];
             if (!this._prayerRows[p.id]) {
@@ -334,9 +336,21 @@ class WaktuSolatDesklet extends Desklet.Desklet {
                 box.add_child(name);
                 box.add_child(spacer);
                 box.add_child(time);
-                this._prayerList.add_child(box);
                 this._prayerRows[p.id] = { box: box, name: name, time: time };
             }
+        }
+        // Re-parent in canonical order so Syuruk always sits under Subuh
+        // even after show/hide toggles (add_child alone would append at end).
+        for (let n = 0; n < prayers.length; n++) {
+            const row = this._prayerRows[prayers[n].id];
+            if (!row) {
+                continue;
+            }
+            const parent = row.box.get_parent();
+            if (parent === this._prayerList) {
+                this._prayerList.remove_child(row.box);
+            }
+            this._prayerList.add_child(row.box);
         }
     }
 
