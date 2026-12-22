@@ -13,12 +13,28 @@ Native Linux Mint **Cinnamon** desklet that shows Malaysian Islamic prayer times
 - Linux Mint Cinnamon (developed on Cinnamon 6.6 / CJS 115)
 - Network access to `www.e-solat.gov.my`
 
+## Download
+
+- Badotolab page: `/waktu-solat-desklet/` (zip + install steps)
+- Source: [github.com/cloudberry-py/waktu-solat-desklet](https://github.com/cloudberry-py/waktu-solat-desklet)
+
 ## Install (user)
+
+From GitHub:
+
+```bash
+git clone https://github.com/cloudberry-py/waktu-solat-desklet.git
+mkdir -p ~/.local/share/cinnamon/desklets
+cp -a waktu-solat-desklet ~/.local/share/cinnamon/desklets/waktu-solat-jakim@badotolab
+rm -rf ~/.local/share/cinnamon/desklets/waktu-solat-jakim@badotolab/.git
+```
+
+From a local checkout of this repo:
 
 ```bash
 mkdir -p ~/.local/share/cinnamon/desklets
 rsync -a --delete \
-  /home/badoto/Git/waktu-solat-desklet/ \
+  ./ \
   ~/.local/share/cinnamon/desklets/waktu-solat-jakim@badotolab/ \
   --exclude .git --exclude README.md
 ```
@@ -26,7 +42,7 @@ rsync -a --delete \
 Or symlink while developing:
 
 ```bash
-ln -sfn /home/badoto/Git/waktu-solat-desklet \
+ln -sfn "$(pwd)" \
   ~/.local/share/cinnamon/desklets/waktu-solat-jakim@badotolab
 ```
 
